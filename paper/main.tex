@@ -1,0 +1,705 @@
+\documentclass{article}
+
+% if you need to pass options to natbib, use, e.g.:
+%     \PassOptionsToPackage{numbers, compress}{natbib}
+% before loading neurips_2026
+
+% The authors should use one of these tracks.
+% Before accepting by the NeurIPS conference, select one of the options below.
+% 0. "default" for submission
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage[preprint]{neurips_2026}
+% the "default" option is equal to the "main" option, which is used for the Main Track with double-blind reviewing.
+% 1. "main" option is used for the Main Track
+%  \usepackage[main]{neurips_2026}
+% 2. "position" option is used for the Position Paper Track
+%  \usepackage[position]{neurips_2026}
+% 3. "eandd" option is used for the Evaluations & Datasets Track
+ % \usepackage[eandd]{neurips_2026}
+% 4. "creativeai" option is used for the Creative AI Track
+%  \usepackage[creativeai]{neurips_2026}
+% 5. "sglblindworkshop" option is used for the Workshop with single-blind reviewing
+ % \usepackage[sglblindworkshop]{neurips_2026}
+% 6. "dblblindworkshop" option is used for the Workshop with double-blind reviewing
+%  \usepackage[dblblindworkshop]{neurips_2026}
+% 7. "education" option is used for the Education Track
+%  \usepackage[education]{neurips_2026}
+
+
+% After being accepted, the authors should add "final" behind the track to compile a camera-ready version.
+% 1. Main Track
+ % \usepackage[main, final]{neurips_2026}
+% 2. Position Paper Track
+%  \usepackage[position, final]{neurips_2026}
+% 3. Evaluations & Datasets Track
+ % \usepackage[eandd, final]{neurips_2026}
+% 4. Creative AI Track
+%  \usepackage[creativeai, final]{neurips_2026}
+% 5. Workshop with single-blind reviewing
+%  \usepackage[sglblindworkshop, final]{neurips_2026}
+% 6. Workshop with double-blind reviewing
+%  \usepackage[dblblindworkshop, final]{neurips_2026}
+% Note. For the workshop paper template, both \title{} and \workshoptitle{} are required, with the former indicating the paper title shown in the title and the latter indicating the workshop title displayed in the footnote.
+% For workshops (5., 6.), the authors should add the name of the workshop, "\workshoptitle" command is used to set the workshop title.
+% \workshoptitle{WORKSHOP TITLE}
+% 7. Education Track
+% \usepackage[education, final]{neurips_2026}
+
+% "preprint" option is used for arXiv or other preprint submissions
+ % \usepackage[preprint]{neurips_2026}
+
+% to avoid loading the natbib package, add option nonatbib:
+%    \usepackage[nonatbib]{neurips_2026}
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{xcolor}         % colors
+
+% Note. For the workshop paper template, both \title{} and \workshoptitle{} are required, with the former indicating the paper title shown in the title and the latter indicating the workshop title displayed in the footnote. 
+\title{Edge-of-Stability Convergence Rates on Real Data: Testing the Three-Regime Theory on the Diabetes Dataset, with a Minibatch Comparison}
+
+
+% The \author macro works with any number of authors. There are two commands
+% used to separate the names and addresses of multiple authors: \And and \AND.
+%
+% Using \And between authors leaves it to LaTeX to determine where to break the
+% lines. Using \AND forces a line break at that point. So, if LaTeX puts 3 of 4
+% authors names on the first line, and the last on the second line, try using
+% \AND instead of \And before the third author name.
+
+
+\author{Tianruo You \And Boyuan Yang}
+\usepackage{newunicodechar}
+\newunicodechar{α}{\ensuremath{\alpha}}
+\newunicodechar{β}{\ensuremath{\beta}}
+\newunicodechar{γ}{\ensuremath{\gamma}}
+\newunicodechar{δ}{\ensuremath{\delta}}
+\newunicodechar{ε}{\ensuremath{\varepsilon}}
+\newunicodechar{ζ}{\ensuremath{\zeta}}
+\newunicodechar{η}{\ensuremath{\eta}}
+\newunicodechar{θ}{\ensuremath{\theta}}
+\newunicodechar{λ}{\ensuremath{\lambda}}
+\newunicodechar{μ}{\ensuremath{\mu}}
+\newunicodechar{ν}{\ensuremath{\nu}}
+\newunicodechar{ρ}{\ensuremath{\rho}}
+\newunicodechar{σ}{\ensuremath{\sigma}}
+\newunicodechar{τ}{\ensuremath{\tau}}
+\newunicodechar{Θ}{\ensuremath{\Theta}}
+\newunicodechar{∥}{\ensuremath{\parallel}}
+\newunicodechar{⊥}{\ensuremath{\perp}}
+\newunicodechar{‖}{\ensuremath{\|}}
+\newunicodechar{∇}{\ensuremath{\nabla}}
+\newunicodechar{∗}{\ensuremath{\ast}}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{≠}{\ensuremath{\neq}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{∞}{\ensuremath{\infty}}
+\newunicodechar{√}{\ensuremath{\surd}}
+\newunicodechar{⌊}{\ensuremath{\lfloor}}
+\newunicodechar{⌋}{\ensuremath{\rfloor}}
+\newunicodechar{⁻}{\ensuremath{^{-}}}
+\newunicodechar{∏}{\ensuremath{\prod}}
+\newunicodechar{∑}{\ensuremath{\sum}}
+\newunicodechar{ℓ}{\ensuremath{\ell}}
+\newunicodechar{↦}{\ensuremath{\mapsto}}
+\newunicodechar{⋅}{\ensuremath{\cdot}}
+\newunicodechar{∂}{\ensuremath{\partial}}
+\newunicodechar{∼}{\ensuremath{\sim}}
+\newunicodechar{∝}{\ensuremath{\propto}}
+\newunicodechar{≪}{\ensuremath{\ll}}
+\newunicodechar{≫}{\ensuremath{\gg}}
+\newunicodechar{⇒}{\ensuremath{\Rightarrow}}
+\newunicodechar{≡}{\ensuremath{\equiv}}
+\newunicodechar{∘}{\ensuremath{\circ}}
+\newunicodechar{∅}{\ensuremath{\emptyset}}
+\newunicodechar{⊂}{\ensuremath{\subset}}
+\newunicodechar{∩}{\ensuremath{\cap}}
+\newunicodechar{∪}{\ensuremath{\cup}}
+\newunicodechar{′}{\ensuremath{^{\prime}}}
+\newunicodechar{κ}{\ensuremath{\kappa}}
+\newunicodechar{ξ}{\ensuremath{\xi}}
+\newunicodechar{π}{\ensuremath{\pi}}
+\newunicodechar{φ}{\ensuremath{\varphi}}
+\newunicodechar{ψ}{\ensuremath{\psi}}
+\newunicodechar{χ}{\ensuremath{\chi}}
+\newunicodechar{ω}{\ensuremath{\omega}}
+\newunicodechar{Δ}{\ensuremath{\Delta}}
+\newunicodechar{Λ}{\ensuremath{\Lambda}}
+\newunicodechar{Σ}{\ensuremath{\Sigma}}
+\newunicodechar{Ω}{\ensuremath{\Omega}}
+\newunicodechar{Φ}{\ensuremath{\Phi}}
+\newunicodechar{⁰}{\textsuperscript{0}}
+\newunicodechar{¹}{\textsuperscript{1}}
+\newunicodechar{⁴}{\textsuperscript{4}}
+\newunicodechar{⁵}{\textsuperscript{5}}
+\newunicodechar{⁶}{\textsuperscript{6}}
+\newunicodechar{⁷}{\textsuperscript{7}}
+\newunicodechar{⁸}{\textsuperscript{8}}
+\newunicodechar{⁹}{\textsuperscript{9}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\citet{macdonald2025convergence} predict three regimes of gradient descent (GD) near the edge of stability for overparametrised least squares with a codimension-1 solution set. We test them on a real-data target: a depth-5, width-1 linear network on one standardised predictor (BMI) of the diabetes data, which reduces exactly to the codimension-1 problem. With full batch and 20 seeds per setting, the linearised subcritical rate (relative error 0.00024\%), the critical $\Theta(t^{-1/2})$ exponent (0.8\%), and the leading-order supercritical amplitude and rate (1.1\% and 1.4\%) are consistent with the predictions. The critical exponent depends on the fit window: an earlier window gives a 1.9\% error. Minibatch SGD lies outside the theory. At the edge step sizes $\eta\lambda^{*}=1.975$, $2.000$ and $2.025$, batch sizes 32 and 64 stall or diverge in every setting; batch sizes 128 and 221 end with a final-window relative product error of 26--45\% and 16--17\%. In a below-edge control at $\eta\lambda^{*}=1.5$, batch size 32 still stalls in all runs, batch size 64 stalls in one, and batch sizes 128 and 221 do not stall. Stalls are only partly explained by batches exceeding their own edge. Results cover one dataset, one predictor and a re-implementation.
+\end{abstract}
+\section{Introduction}\label{sec:introduction}
+Gradient descent (GD) on neural networks is often run with a step size $\eta$ above the classical stability limit $2/\lambda$, where $\lambda$ is the sharpness, the largest eigenvalue of the Hessian of the loss. \citet{cohen2021gradient} named this regime the edge of stability.
+
+\citet{macdonald2025convergence} give convergence rates for GD in overparametrised least squares whose solution set $M$ has codimension 1. They decompose GD near $M$ into a component $\theta^{\parallel}$ along $M$ and a signed coordinate $\theta^{\perp}$ orthogonal to it. They derive subcritical, critical and supercritical regimes according to $\eta\lambda^{*}$, where $\lambda^{*}$ is the minimum sharpness over $M$. Section~\ref{sec:background} states the three predictions.
+
+These theorems are local and asymptotic. They assume initialisation near the solution manifold, and the supercritical result requires $\eta\lambda^{*}-2$ to be sufficiently small. The experiments of \citet{macdonald2025convergence} use synthetic data. We therefore ask how the three regimes appear on a real-data target, started away from the asymptotic regime, and how batch size changes the convergence and the final distance to the flattest solution. Full-batch GD, checked against the theory, is the baseline.
+
+Our setting is not a more complex manifold. A depth-5, width-1 linear network fitted to one standardised predictor, body mass index (BMI), from the diabetes data of \citet{efron2004least} reduces exactly to the codimension-1 problem of \citet{macdonald2025convergence}, with real-data target $r=0.586450$ in place of $y=1$. Our initialisation is a multiplicative perturbation of the flattest point, so agreement with the theorems is an empirical finding and not a consequence of them. The results concern one dataset and one predictor. Each minibatch has its own target and solution set, so the codimension-1 theorems do not cover minibatch SGD, and our minibatch runs are a comparison and not a test of the theory. All results come from a re-implementation of the experiments that extends the original script with a fixed outcome rule, a projected distance, a below-edge control and a stall diagnostic.
+
+\paragraph{Contributions.}
+All contributions are empirical, and we prove no new theorems.
+\begin{enumerate}
+\item \emph{A full-batch test of the three regimes on a real-data target} (Table~\ref{tab:fullbatch}). We compare the fitted subcritical rate, the critical exponent, and the supercritical orbit amplitude and rate with the predictions. In this setting the full-batch runs are consistent with them. The fitted critical exponent depends on the fit window, which we chose after pilot runs (see Limitations).
+\item \emph{A minibatch comparison outside the theory} (Table~\ref{tab:minibatch}), for batch sizes 32, 64, 128 and 221. At the edge step sizes, batch sizes 32 and 64 stall or diverge in every setting; batch sizes 128 and 221 end with a final-window relative product error of 26--45\% and 16--17\%. A below-edge control at $\eta\lambda^{*}=1.5$ still stalls at batch size 32 but not at 128 or 221. We fit no minibatch rate or exponent, and we test one candidate stall mechanism: batches whose second moment puts them past their own edge.
+\item \emph{An outlier check.} Removing the 5, 10 or 20 most extreme BMI values changes the minibatch outcome counts in 5, 9 and 8 of the 12 settings respectively, so we treat the counts as indicative only.
+\end{enumerate}
+The re-implementation uses recorded seeds, and every reported number is traced to it.
+\section{Related work}\label{sec:related_work}
+\paragraph{Edge of stability.}
+\citet{cohen2021gradient} showed that gradient descent on neural networks often trains with a step size larger than classical stability analysis admits, and named this the edge of stability. Later work identifies general mechanisms \citep{damian2023selfstabilization,arora2022understanding} or analyses specific model classes \citep{zhu2023understanding,wang2022analyzing,ghosh2025learning}.
+
+\paragraph{Normal forms.}
+\citet{macdonald2025convergence} prove a normal form about the solution manifold $M$ (Theorem~4.1) and derive three regimes: linear convergence to a suboptimally flat minimum below $2/\lambda^*$ (Theorem~5.1), a $\Theta(t^{-1/2})$ distance to the flattest minimum at $2/\lambda^*$ (Theorem~5.2), and a stable period-two orbit slightly above it (Theorem~5.3). The results are local, asymptotic and codimension 1. The bound $\lambda\le 2/\eta$ used below is the standard stability condition, not a theorem of that paper.
+
+\paragraph{Extensions and stochastic gradients.}
+\citet{macdonald2026dynamics} extend the theory to vector outputs and manifolds of flat minima, correct a flawed proof step in the 2025 normal form, and re-prove the critical $\Theta(t^{-1/2})$ rate for arbitrary codimension. Our setting is codimension 1, so this does not change what we test. A dynamical-stability analysis of how SGD selects minima \citep{wu2018how} and a batch-gradient sharpness measure \citep{lee2023new} are related, but neither theory covers minibatch SGD: each minibatch has its own target and solution set, so our minibatch runs are a comparison, not a test.
+\section{Background and method}\label{sec:background}
+
+We follow \citet{macdonald2025convergence}; the appendix lists the symbols and gives the derivation. For $p>1$, a map $f:\mathbb{R}^{p}\to\mathbb{R}$ and target $r$, the problem is $\min_\theta \ell(\theta)=\tfrac12(f(\theta)-r)^2$, solved by GD with constant step size $\eta$. If $r$ is a regular value, $M=f^{-1}\{r\}$ is a $(p-1)$-manifold. Every $\theta$ near $M$ has a nearest point $\theta^{\parallel}\in M$ and a signed orthogonal coordinate $\theta^{\perp}$, with $\theta-\theta^{\parallel}=\theta^{\perp}n(\theta^{\parallel})$. On $M$ the sharpness is $\lambda=\|\nabla f\|^2$; $\lambda^{*}$ is its minimum, attained at $\theta^{\parallel}_{*}$. Their normal form (Theorem~4.1) gives, in adapted coordinates,
+\begin{align}
+\theta^{\perp}&\mapsto(1-\eta\lambda(\theta^{\parallel}))\,\theta^{\perp}+(\theta^{\perp})^{3}+O\bigl((\theta^{\perp})^{4}\bigr),\label{eq:perp}\\
+\theta^{\parallel}&\mapsto\exp_{\theta^{\parallel}}\!\Bigl(-\frac{\eta(\theta^{\perp})^{2}}{2c}\,\nabla_M\lambda(\theta^{\parallel})\Bigr)+O\bigl((\theta^{\perp})^{3}\min\{1,d_M(\theta^{\parallel},\theta^{\parallel}_{*})\}\bigr),\label{eq:par}
+\end{align}
+where $d_M$ is the geodesic distance and $c>0$ is their genericity constant. The $\theta^{\perp}$ dynamics decide which flat minimum is approached. The regimes are set by $\eta\lambda^{*}$ relative to 2: below $2/\lambda^{*}$ (Theorem~5.1) the iterates converge linearly at rate $O(\beta^t)$ to a suboptimally flat minimum; at $2/\lambda^{*}$ (Theorem~5.2) $d_M$ and $|\theta^{\perp}|$ decay as $\Theta(t^{-1/2})$; slightly above (Theorem~5.3) the iterates approach a stable period-two orbit of amplitude $(\eta\lambda^{*}-2)^{1/2}+O(\eta\lambda^{*}-2)$ at rate $O((1-C_3(\eta\lambda^{*}-2))^t)$. Full statements and assumptions are in the appendix.
+
+Our initialisation is a multiplicative perturbation of $\theta^{\parallel}_{*}$, not asymptotically close to $M$, and we test one gap $\eta\lambda^{*}-2=0.025$. We do not check the locality hypotheses, and agreement is an empirical finding. We also do not recompute the numerical hypothesis of Theorem~5.2; \citet{macdonald2025convergence} state it holds for multilayer scalar factorisation (Proposition~B.7), and we rely on that.
+
+For scalar factorisation $f(\theta)=\theta_p\cdots\theta_1$, $\theta^{\parallel}_{*}=r^{1/p}\mathbf 1_p$ and $\lambda^{*}=p r^{2-2/p}$. Our model is $f(x)=w_5\cdots w_1x$ with $p=5$. Standardising once on all rows gives $\ell(w)=\tfrac12(\prod w-r)^2+\text{constant}$ with $r=\operatorname{mean}(xy)$; this is the scalar problem with target $r$ and $\theta^{\parallel}_{*}=w^{*}\mathbf 1$, $w^{*}=r^{1/5}$. For $r=0.586450$, $\lambda^{*}=2.128824$ and $w^{*}=0.898765$. The step sizes are $\eta=(\eta\lambda^{*})/\lambda^{*}=0.927742$, $0.939486$ and $0.951229$ for $\eta\lambda^{*}=1.975$, $2.000$ and $2.025$. The reduction holds for full batch only; minibatch losses are in Section~\ref{sec:setup}.
+
+For the subcritical comparison we use the linearisation of the normal form at $\theta^{\perp}=0$, $\theta^{\parallel}=\theta^{\infty}$, whose multiplier is $1-\eta\lambda(\theta^{\infty})$; this checks the linearised normal form, not the rate bound of Theorem~5.1. The supercritical constants along the balanced line are $c=28.528$ and $\nu=4r^{6/5}=2.1083$, giving amplitude $(\varepsilon/c)^{1/2}=0.0296028$ and rate $1-\eta\nu\varepsilon/(2c)=0.9991213$ with $\varepsilon=0.025$.
+
+\section{Experimental setup and baseline}\label{sec:setup}
+\paragraph{Data and model.}
+We use the diabetes data of \citet{efron2004least} ($N=442$), loaded with scikit-learn (\texttt{load\_diabetes}, \texttt{scaled=False}). We keep BMI as the single input, because the theory treats only codimension-1 problems, and the progression score as output; both are standardised once on all 442 rows (population standard deviation), giving target $r=\operatorname{mean}(xy)$; no rows are removed. The model is a depth-5, width-1 linear network without bias, $f(x)=w_5\cdots w_1x$, with loss $\tfrac{1}{2B}\sum(w_5\cdots w_1x-y)^2$ on a batch of size $B$. Data are never re-standardised per minibatch, so each batch has its own target $s_{xy}/s_{xx}$ (uncentred moments), solution set and sharpness scale $s_{xx}$; minibatch SGD is not covered by the codimension-1 theorems.
+
+\paragraph{Step sizes, initialisation and runs.}
+We specify $\eta\lambda^{*}\in\{1.975,2.000,2.025\}$ and recover $\eta=(\eta\lambda^{*})/\lambda^{*}$; the values are in Section~\ref{sec:background}, and the thresholds $2/\eta$ are in the appendix. Each weight is initialised independently as $w_i=w^{*}\exp(0.2z_i)$, $z_i$ standard normal, with NumPy \texttt{default\_rng}$(s)$ for $s=0,\dots,19$; every setting uses these 20 seeds. Runs last $1\times10^5$ steps at 1.975 and 2.025 and $2\times10^6$ at 2.000, for full batch and minibatches. Fits are ordinary least squares on log values: the critical exponent is fitted on $[2\times10^5,2\times10^6]$ (chosen after pilot runs; the earlier window is in Limitations); the subcritical rate is fitted on even steps with $10^{-11}\le|\prod w-r|\le10^{-5}$; the supercritical rate is fitted on even steps with $10^{-10}\le d\le10^{-4}$. Rate errors are relative errors of $-\log(\text{rate})$. No other setting was changed after results were seen.
+
+For the minibatch comparison we report a \emph{final-window relative product error}: for each run, the mean of $|\prod w-r|/r$ over recorded steps in the final 10\% of the run, in percent, and its sample standard deviation over seeds. It is defined for every run with finite values in the window, including stalled runs, and replaces the final-iterate label.
+
+\paragraph{Minibatch protocol.}
+Minibatch SGD uses $B=32,64,128,221$ ($221=N/2$), chosen without a specific rule. Data are reshuffled every epoch with order seed $1000+s$; this gives $\lfloor N/B\rfloor=13,6,3,2$ batches and $N\bmod B=26,58,58,0$ dropped samples per epoch.
+
+\paragraph{Baseline.}
+The baseline is full-batch GD, compared with the predictions of the three-regime theory in Table~\ref{tab:fullbatch}. Minibatch SGD is compared with it per optimiser step at the same $\eta\lambda^{*}$, with the same initial weights, seeds, run lengths, outcome rules and window metric, so the batch size is the only change. The below-edge control repeats the full batch and all batch sizes at $\eta\lambda^{*}=1.5$ with the same seeds, protocol and $1\times10^{5}$ steps, to separate the effect of the batch size from that of the edge step size.
+
+\paragraph{Outcomes, distances and error bars.}
+At the final iterate each run is diverged (non-finite or $|\prod w|>10^3$), stalled ($|\prod w|<10^{-3}$), near the solution set ($|\prod w-r|/r<1.5\%$) or elsewhere. The 1.5\% criterion is arbitrary and was fixed in advance. Runs with an odd number of negative weights cannot be near and are excluded from distances. We report:
+\begin{itemize}
+\item the projected distance $\|\theta^{\parallel}-\theta^{\parallel}_{*}\|$, with $\theta^{\parallel}$ the Euclidean projection of $|w|$ onto $\{\prod w=r\}$ (KKT bisection, Appendix~F of \citet{macdonald2025convergence}); this replaces the Riemannian $d_M$;
+\item the iterate distance $\||w|-w^{*}\mathbf1\|$;
+\item the final-window relative product error defined above;
+\item the sharpness gap $2/\eta-\lambda_{\max}$, with $\lambda_{\max}$ the top eigenvalue of the full-data Hessian at the final iterate.
+\end{itemize}
+A batch at its own minimum on the balanced line is past its edge when $\eta s_{xx}\lambda^{*}>2$, i.e. $s_{xx}>2/(\eta\lambda^{*})$. Counts are out of 20; their 95\% Wilson intervals are in Table~\ref{tab:wilson} (e.g.\ 0--16\% for 0/20). The symbol $\pm$ is the sample standard deviation over the counted runs; for distances these are the runs that neither stalled nor diverged. Every number comes from our re-implementation in Python and NumPy float64, not from the original script (Appendix~\ref{app:original}); protocol details, hardware and run time are in the appendix.
+\section{Results}\label{sec:results}
+\subsection{Full batch}
+\label{sec:results-fullbatch}
+
+All numbers come from our re-implementation, with 20 seeds per setting and the 1.5\% agreement criterion fixed in advance. Table~\ref{tab:fullbatch} lists the fitted quantities next to the predictions. The theorems are local and our initialisation is not close to the solution set, so any agreement is an empirical finding.
+
+\paragraph{Subcritical ($\eta\lambda^*=1.975$).}
+With $\eta=0.927742$ and mean limit sharpness $2.15299$, the linearised rate is $\eta\lambda(\theta^\infty)-1=0.99742$. The mean fitted per-step rate of $|\prod w-r|$ is also $0.99742$, and the mean relative error is $0.00024\%$, with 20 of 20 seeds within 1.5\%. The limit sharpness is $2.15299\pm0.0042$, above $\lambda^*$ and below $2/\eta=2.155771$ in 20 of 20 runs, and the final projected distance is $0.157\pm0.017$, so the runs end at suboptimally flat minima. This is consistent with the qualitative content of Theorem~5.1.
+
+\paragraph{Critical ($\eta\lambda^*=2.000$).}
+Theorem~5.2 gives $d_M=\Theta(t^{-1/2})$. The fitted exponent on $[2\times10^5,2\times10^6]$ is $-0.504\pm0.0024$ against $-0.5$, a 0.8\% error, with 20 of 20 seeds individually within 1.5\%; the final projected distance is $0.00262\pm0.0000069$. The exponent depends on the window: the earlier window $[2\times10^4,2\times10^5]$ gives $-0.5094\pm0.0086$, a 1.9\% error.
+
+\paragraph{Supercritical ($\eta\lambda^*=2.025$).}
+Here $\varepsilon=0.025$. The measured orbit amplitude is $0.0299413$ (seed standard deviation below $10^{-15}$), against the leading-order prediction $0.0296028$ (1.1\% error); it equals the exact period-two orbit amplitude on the balanced line. The fitted per-step rate is $0.9991092$, against the prediction $0.9991213$ (1.4\% error in $-\log$ rate) and the exact linearised rate $0.9991092$ (0.00051\% error). The constants are $c=28.528$ and $\nu=2.1083$ along the balanced line.
+
+\paragraph{Outcomes and final-window error.}
+Under the 1.5\% rule the full-batch outcomes are 20 near in the subcritical and critical regimes and 20 elsewhere in the supercritical regime, because the period-two orbit keeps $|\prod w-r|/r$ at about 7--8\% at the final iterate. The final-window relative product errors are $0.00\%$, $0.13\%$ and $7.5\pm0.43\%$ in the three regimes; the supercritical value reflects the orbit phase, not a failure to converge. Full-batch sharpness gaps and all figures are in the appendix.
+
+\subsection{Minibatch SGD}
+\label{sec:results-minibatch}
+
+Minibatch SGD is outside the theory: each batch has its own target and solution set, so the regime labels refer to the full-data $\eta\lambda^*$ and are nominal. Table~\ref{tab:minibatch} reports outcome counts and, instead of a single-final-iterate label, the final-window relative product error defined in Section~\ref{sec:setup}.
+
+The projected distance $\|\theta^{\parallel}-\theta^{\parallel}_*\|$ is not a useful minibatch distance. For any iterate on the balanced line $c\mathbf{1}$, its Euclidean projection onto $\{\prod w=r\}$ is $\theta^{\parallel}_*=w^*\mathbf{1}$ by symmetry, so the projected distance is zero even when $\prod w=c^5$ is far from $r$. The relevant distance in product space is $|\prod w-r|/r$; averaging it over the final 10\% of the run avoids labelling a run by one final iterate. Iterate distances and sharpness gaps are in Appendix~\ref{app:gaps}.
+
+\paragraph{Small batches.}
+At the edge step sizes, batch sizes 32 and 64 stall or diverge in every setting. Batch size 32 has 4 diverged and 16 stalled runs at $\eta\lambda^*=1.975$, and 2 diverged and 18 stalled at 2.000 and 2.025; batch size 64 has 20 stalled in each setting. The final-window relative product errors are 100\%, except $99\pm4.9\%$ at batch size 64 and $\eta\lambda^*=2.025$, consistent with $\prod w\approx0$.
+
+\paragraph{Large batches.}
+Batch size 128 has 18, 12 and 18 runs elsewhere at the three step sizes, with 1, 7 and 1 stalled and one near in each setting; its final-window relative product errors are $26\pm15\%$, $45\pm35\%$ and $27\pm15\%$. Batch size 221 has 17, 20 and 19 runs elsewhere, with 3, 0 and 1 near and none stalled or diverged; its errors are $16\pm1.4\%$, $17\pm1.5\%$ and $17\pm1.4\%$. The batch-128 stalled counts (1, 7, 1) are not monotone in $\eta\lambda^*$, so we claim no trend.
+
+\paragraph{Below-edge control.}
+At $\eta\lambda^*=1.5$, with the same seeds, protocol and $1\times10^5$ steps, the full batch ends near in 20 of 20 runs and batch sizes 128 and 221 have no stalled or diverged runs, with final-window errors $13\pm1.0\%$ and $9.9\pm0.72\%$. Batch size 64 stalls in 1 of 20 (error $23\pm7.6\%$), but batch size 32 still stalls in 20 of 20 (error 100\%). At this step size the batch-edge threshold is $s_{xx}=2/(\eta\lambda^*)=1.333$; in a 50,000-batch sample the fractions above it are 9.8\%, 3.2\%, 0.2\% and 0\% at batch sizes 32, 64, 128 and 221. At the three edge step sizes the threshold is about 1 and the fractions are 44--53\%. The control therefore shows that the edge comparison is confounded for batch size 64 and above, but batch size 32 stalls even below the edge: batch size, not only step size, matters.
+
+\paragraph{Stall mechanism.}
+At the three edge step sizes, batch sizes 32 and 64 have 16--20 terminal stalls per setting; the batch second moment before the stall exceeds the batch-edge threshold in 56--80\% of them, so a substantial minority occur below it. At 1.5, batch 32 still stalls in 20/20 (half above the higher threshold) and batch 64 stalls once, below threshold. Past-edge conditions therefore explain part but not all stalls. The flat-saddle hypothesis is not supported: the gradient of a batch loss at the origin is $-\,s_{xy}\nabla p$, not generally zero. We leave the mechanism open.
+
+\paragraph{Reconciliation with preliminary results.}
+Our preliminary results came from the original script (Appendix~\ref{app:original}). They reported 19, 18, 18 runs near at batch size 128 and 20, 20, 20 at 221, and that outlier removal barely changed the counts. The script's ``near'' label counts runs that neither diverged nor stalled, with a looser stall rule ($|\prod w|<0.1$ and $\max_i|w_i|<0.3$) and $2\times10^5$ steps; it does not apply the 1.5\% criterion. The re-implementation has 19, 13, 19 and 20, 20, 20 runs that neither stalled nor diverged, with iterate distances of the same order (0.0496--0.0977 versus 0.104--0.114 at 128; 0.0542--0.076 versus 0.0705--0.0746 at 221), but only 1, 1, 1 and 3, 0, 1 near under the 1.5\% criterion. The outlier claim is not reproduced: the counts change in 5, 9 and 8 of the 12 settings.
+
+\paragraph{Outlier robustness.}
+The qualitative small/large split is robust: in every removal variant no batch-size-32 or 64 run ends near the solution set, batch size 221 has no stalled or diverged run and at least 16 of 20 elsewhere, and batch size 128 is fragile (at $\eta\lambda^*=2.000$ the stalled count goes from 7 to 20 when 10 or 20 values are removed). We therefore treat the individual counts as indicative only. Every changed setting is listed in Appendix~\ref{app:full-outlier-check}.
+
+\begin{table}[t]
+\centering
+\caption{Full-batch GD, 20 seeds per regime. The subcritical row compares the fitted per-step rate with the linearised prediction $\eta\lambda(\theta^\infty)-1$; the critical row the exponent with $-1/2$; the supercritical rows the orbit amplitude and rate with leading-order expressions from the normal form~\citep{macdonald2025convergence}. Errors are relative (for rates, of $-\log$ rate).}
+\label{tab:fullbatch}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llllll}
+\toprule
+Regime & $\eta\lambda^*$ & Quantity & Prediction & Fitted & Error \\
+\midrule
+Subcritical & 1.975 & linear rate $\beta$ & 0.99742 & 0.99742 & 0.00024\% \\
+Critical & 2.000 & critical exponent & $-1/2$ & $-0.504\pm0.0024$ & 0.8\% \\
+Supercritical & 2.025 & orbit amplitude & 0.0296028 & 0.0299413 & 1.1\% \\
+ & & rate to orbit & 0.9991213 & 0.9991092 & 1.4\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Minibatch SGD, 20 seeds per setting, at $\eta\lambda^{*}=1.975$ / 2.000 / 2.025. Outcomes: d = diverged, s = stalled, n = near $M$, e = elsewhere (per setting in Table~\ref{tab:minibatch-detail}). Window error: final-window relative product error $|\prod w-r|/r$ in percent, mean $\pm$ sample standard deviation over seeds, including stalled runs and leaving out runs that diverge before the window.}
+\label{tab:minibatch}
+\small
+\begin{tabular}{lll}
+\toprule
+Batch & Outcome counts & Window error \\
+\midrule
+32 & 4d+16s / 2d+18s / 2d+18s & 100\% / 100\% / 100\% \\
+64 & 20s / 20s / 20s & 100\% / 100\% / $99\pm4.9\%$ \\
+128 & 18e+1s+1n / 12e+7s+1n / 18e+1s+1n & $26\pm15\%$ / $45\pm35\%$ / $27\pm15\%$ \\
+221 & 17e+3n / 20e / 19e+1n & $16\pm1.4\%$ / $17\pm1.5\%$ / $17\pm1.4\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations, discussion and conclusion}\label{sec:limitations}
+\subsection{Limitations}
+
+\paragraph{Scope and locality.}
+The results cover one dataset and one predictor (BMI), with a codimension-1 solution set ($r=0.586450$); we make no general real-world claim. The theorems are local and asymptotic; our initialisation is not asymptotically close and we test one gap $\eta\lambda^*-2=0.025$, so Table~\ref{tab:fullbatch} is consistent with the theory for this setting only. Only the critical comparison tests a rate stated in a theorem (Theorem~5.2); the subcritical and supercritical comparisons test linearised and leading-order predictions derived from the normal form.
+
+\paragraph{Window dependence.}
+The critical fit window $[2\times10^5,2\times10^6]$ gives $-0.504\pm0.0024$ (0.8\% error); the earlier window $[2\times10^4,2\times10^5]$ gives $-0.5094\pm0.0086$ (1.9\% error). The fitted exponent therefore depends on the window, and 0.8\% is not an intrinsic accuracy. The 1.5\% criterion is arbitrary and was fixed in advance.
+
+\paragraph{Minibatch scope and robustness.}
+Each batch has its own target and sharpness scale, so minibatch SGD lies outside the codimension-1 theorems and its regime labels are nominal. Counts are out of 20 with Wilson intervals; the batch-128 counts are fragile (at $\eta\lambda^*=2.000$ the stalled count goes from 7 to 20 when 10 or 20 extreme BMI values are removed). The batch-32/64 and batch-221 qualitative findings hold in every removal variant. The below-edge control shows that the step size confounds the comparison at batch size 64 and above, while batch size 32 stalls even at $\eta\lambda^*=1.5$. The stall mechanism is only partly explained by batches exceeding their own edge, and the flat-saddle hypothesis is not supported as stated.
+
+\paragraph{Provenance and release.}
+Every number comes from the re-implementation; the original script and our preliminary results are reconciled in Section~\ref{sec:results-minibatch} and Appendix~\ref{app:original}. The re-implementation, seeds, result files and analysis scripts will be released with a commit hash before submission, together with the original script. Pilot-run numbers are not reported.
+
+\subsection{Discussion and future work}
+
+The final-window product error falls from 100\% at batch size 32 to 23\%, 13\% and 9.9\% at 64, 128 and 221 in the control. The control and stall check suggest two effects: batches past their own edge, and a separate small-batch failure mode below the full-batch edge. Future work could test whether the product converges to the running average of $s_{xy}/s_{xx}$ rather than to $r$.
+
+\subsection{Conclusion}
+
+We tested the three-regime theory on a real-data target with a depth-5 scalar network on BMI. Full-batch GD is consistent with the critical $\Theta(t^{-1/2})$ rate (0.8\%), the linearised subcritical rate (0.00024\%) and the leading-order supercritical predictions (1.1\%, 1.4\%); the critical exponent depends on the window (1.9\% earlier). Minibatch SGD is outside the theory. At the edge step sizes, batch sizes 32 and 64 stall or diverge in every setting, while 128 and 221 end with final-window product errors of 26--45\% and 16--17\%; a below-edge control leaves no stalls at 128 and 221 and one of 20 at 64, but 20 of 20 at 32. The preliminary ``near'' labels counted runs that neither stalled nor diverged, not the 1.5\% criterion, and are superseded.
+
+\label{endofcontent}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\section{Additional details}\label{sec:appendix}
+
+\subsection{Notation}
+
+\begin{table}[h]
+\centering
+\caption{Notation, following \citet{macdonald2025convergence}.}
+\label{tab:notation}
+\small
+\begin{tabular}{ll}
+\toprule
+Symbol & Meaning \\
+\midrule
+$\theta^{\parallel}$ & nearest point on the solution manifold $M$ (the component of $\theta$ along $M$) \\
+$\theta^{\perp}$ & signed scalar coordinate orthogonal to $M$, with $\theta-\theta^{\parallel}=\theta^{\perp} n(\theta^{\parallel})$ \\
+$\lambda$ & sharpness: largest eigenvalue of the Hessian of the loss; equal to $\|\nabla f\|^2$ on $M$ \\
+$\lambda^{*}$ & minimum sharpness over $M$, attained at the flattest minimum $\theta^{\parallel}_*$ \\
+$\eta$ & constant step size (learning rate) of gradient descent \\
+$M$ & solution manifold $f^{-1}\{r\}$ of global minimisers \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Theorem statements}
+
+All three theorems are local and asymptotic.
+\begin{itemize}
+\item \emph{Subcritical, $\eta<2/\lambda^{*}$ (Theorem~5.1).} For $\theta^{\perp}_0$ sufficiently close to zero and $\theta^{\parallel}_0\neq\theta^{\parallel}_{*}$ in a geodesic ball around $\theta^{\parallel}_{*}$, if $\eta>2/\lambda(\theta^{\parallel}_0)$ is sufficiently small, then $\eta<2/\lambda(\theta^{\parallel}_t)$ for all $t\ge\tau$ after a finite crossing time $\tau$. With $\beta:=1-(2-\eta\lambda(\theta^{\parallel}_{\tau}))<1$, the iterates converge at rate $O(\beta^{t})$ to a global minimum whose sharpness is strictly above $\lambda^{*}$.
+\item \emph{Critical, $\eta=2/\lambda^{*}$ (Theorem~5.2).} Assume $\nu/(c(2/\lambda^{*},\theta^{\parallel}_{*})\lambda^{*})<1$, where $\nu>0$ and $c$ are defined in their Assumptions~3.4 and~3.3 respectively. For $\theta^{\parallel}_0$ sufficiently close to $\theta^{\parallel}_{*}$ and $\theta^{\perp}_0\neq0$ sufficiently small, $d_M(\theta^{\parallel}_t,\theta^{\parallel}_{*})$ and $|\theta^{\perp}_t|$ both decay as $\Theta(t^{-1/2})$.
+\item \emph{Supercritical, $\eta>2/\lambda^{*}$ slightly (Theorem~5.3).} For $\eta\lambda^{*}-2$ sufficiently small, there is a stable period-two orbit $\bigl(\theta^{\parallel}_{*},\pm(\eta\lambda^{*}-2)^{1/2}+O(\eta\lambda^{*}-2)\bigr)$. It is approached at rate $O\bigl((1-C_3(\eta\lambda^{*}-2))^{t}\bigr)$ from initial points with $0<|\theta^{\perp}_0|\le C_1(\eta\lambda^{*}-2)^{1/2}$ and $d_M(\theta^{\parallel}_0,\theta^{\parallel}_{*})\le C_2(\eta\lambda^{*}-2)^{1/2}$.
+\end{itemize}
+The statement of Theorem~5.2 in the source says that $\nu$ and $c$ are defined in Assumptions~3.3 and~3.4 respectively, which reverses the order in which the assumptions define them. We follow the definitions in the assumptions themselves: $c$ in Assumption~3.3 and $\nu$ in Assumption~3.4.
+
+\subsection{Sharpness gaps and iterate distances}\label{app:gaps}
+
+The full-batch sharpness gaps $2/\eta-\lambda_{\max}$ are $0.00278\pm0.0042$, $0.00128\pm0.0064$ and $0.0982\pm0.37$ in the subcritical, critical and supercritical regimes. The large supercritical spread reflects the phase of the orbit at the final step: the two orbit points have sharpness $1.7403$ and $2.4948$, and 13 seeds end on the first and 7 on the second. The full-batch iterate distances are $0.157\pm0.017$, $0.00267\pm0.000007$ and $0.0307\pm0.0026$.
+
+For minibatches, at batch size 128 the gaps are $0.0208\pm0.78$, $0.0735\pm1.4$ and $-0.0244\pm0.83$; at batch size 221 they are $0.0487\pm0.85$, $-0.376\pm1.1$ and $0.00695\pm0.88$. In some runs the top eigenvalue exceeds $2/\eta$ at the final step. A negative mean gap does not contradict the $2/\eta$ condition, which concerns gradient descent on a fixed loss.
+
+The minibatch iterate distances $\||w|-w^{*}\mathbf1\|$ at the final iterate, over the runs that neither stalled nor diverged (19, 13 and 19 at batch size 128; 20 in each setting at 221), are $0.0496\pm0.045$, $0.0977\pm0.097$ and $0.0551\pm0.052$ at batch size 128 and $0.0542\pm0.042$, $0.0760\pm0.056$ and $0.0590\pm0.041$ at batch size 221. Batch sizes 32 and 64 have no such runs at the edge step sizes. The sharpness gaps above are over the same runs.
+
+\subsection{Below-edge control and stall check}
+
+\begin{table}[h]
+\centering
+\caption{Below-edge control at $\eta\lambda^{*}=1.5$ (same 20 seeds, protocol and $1\times10^{5}$ steps). Window error is the final-window relative product error in percent.}
+\label{tab:control}
+\small
+\begin{tabular}{lrrrrl}
+\toprule
+Batch & Diverged & Stalled & Near & Elsewhere & Window error \\
+\midrule
+Full & 0 & 0 & 20 & 0 & 0.00\% \\
+32 & 0 & 20 & 0 & 0 & 100\% \\
+64 & 0 & 1 & 0 & 19 & $23\pm7.6\%$ \\
+128 & 0 & 0 & 0 & 20 & $13\pm1.0\%$ \\
+221 & 0 & 0 & 3 & 17 & $9.9\pm0.72\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Detailed minibatch outcome counts at the three edge step sizes, 20 seeds per setting. Table~\ref{tab:wilson} gives the 95\% Wilson interval for each count. The window errors in Table~\ref{tab:minibatch} leave out runs with no finite value in the final window: 3 of the 4 diverged runs at batch size 32 and $\eta\lambda^{*}=1.975$, and both diverged runs at 2.000 and at 2.025.}
+\label{tab:minibatch-detail}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+Batch & $\eta\lambda^*$ & Diverged & Stalled & Near $M$ & Elsewhere \\
+\midrule
+32 & 1.975 & 4 & 16 & 0 & 0 \\
+ & 2.000 & 2 & 18 & 0 & 0 \\
+ & 2.025 & 2 & 18 & 0 & 0 \\
+64 & 1.975 & 0 & 20 & 0 & 0 \\
+ & 2.000 & 0 & 20 & 0 & 0 \\
+ & 2.025 & 0 & 20 & 0 & 0 \\
+128 & 1.975 & 0 & 1 & 1 & 18 \\
+ & 2.000 & 0 & 7 & 1 & 12 \\
+ & 2.025 & 0 & 1 & 1 & 18 \\
+221 & 1.975 & 0 & 0 & 3 & 17 \\
+ & 2.000 & 0 & 0 & 0 & 20 \\
+ & 2.025 & 0 & 0 & 1 & 19 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{95\% Wilson score intervals, in percent, for a count of $k$ runs out of 20. They apply to every outcome count in the paper, including the outlier check (Appendix~\ref{app:full-outlier-check}).}
+\label{tab:wilson}
+\small
+\begin{tabular}{rlrlrl}
+\toprule
+$k$ & Interval & $k$ & Interval & $k$ & Interval \\
+\midrule
+0 & 0--16 & 7 & 18--57 & 14 & 48--85 \\
+1 & 0.9--24 & 8 & 22--61 & 15 & 53--89 \\
+2 & 3--30 & 9 & 26--66 & 16 & 58--92 \\
+3 & 5--36 & 10 & 30--70 & 17 & 64--95 \\
+4 & 8--42 & 11 & 34--74 & 18 & 70--97 \\
+5 & 11--47 & 12 & 39--78 & 19 & 76--99 \\
+6 & 15--52 & 13 & 43--82 & 20 & 84--100 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The stall check reruns batch sizes 32, 64 and 128 for $1\times10^{5}$ steps at every step size, including $\eta\lambda^{*}=2.000$. For each run that ends stalled it records the batch second moment $s_{xx}$ used in the step at which $|\prod w|$ last falls below $10^{-3}$. At the three edge step sizes, batch size 32 has 16, 18 and 18 terminal stalls at $\eta\lambda^{*}=1.975,2.000,2.025$, and batch size 64 has 20 in each, the same counts as in the main sweep. Batch size 128 has one in each setting; at $\eta\lambda^{*}=2.000$ the other six stalled runs of the main sweep stall after step $1\times10^{5}$ and are not covered. The batch second moment at the step before the stall exceeds $2/(\eta\lambda^{*})$ in 56\%, 56\% and 61\% of the batch-32 stalls and in 80\%, 60\% and 70\% of the batch-64 stalls. At $\eta\lambda^{*}=1.5$ batch size 32 still stalls in 20 of 20 runs, with 50\% of the stalls above the higher threshold $1.333$, while batch size 64 stalls once and that stall is below threshold. Past-edge conditions therefore explain a substantial part but not all stalls, and small batches have a failure mode that persists below the full-batch edge.
+
+\subsection{Additional figures}
+
+\begin{figure}[h]
+\centering
+\begin{minipage}[t]{0.32\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/distance_subcritical.pdf}\\[2pt]{\small $\eta\lambda^*=1.975$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/distance_critical.pdf}\\[2pt]{\small $\eta\lambda^*=2.000$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/distance_supercritical.pdf}\\[2pt]{\small $\eta\lambda^*=2.025$}
+\end{minipage}
+\caption{Median projected distance $\|\theta^{\parallel}_t-\theta^{\parallel}_*\|$ to the flattest solution against iterations, for full batch and batch sizes 221 and 128, over the runs that neither stalled nor diverged (run counts in the legends). The projected distance is zero for balanced-line iterates even when $\prod w\neq r$ (see Section~\ref{sec:results-minibatch}); we show it for completeness. Batch sizes 32 and 64 have no curve because every run stalled or diverged. Values are clipped at the float64 floor $10^{-15}$ (dashed line).}
+\label{fig:distance}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\begin{minipage}[t]{0.6\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/sharpness_gap.pdf}
+\end{minipage}
+\caption{Sharpness gap $2/\eta-\lambda_{\max}$ at the final iterate against batch size (442 is full batch), mean $\pm$ sample standard deviation over the runs that neither stalled nor diverged. Batch sizes 32 and 64 have no such runs.}
+\label{fig:sharpness}
+\end{figure}
+
+\subsection{Derivation of $\lambda^{*}$, $w^{*}$, $\eta$ and $2/\eta$}
+
+\paragraph{Reduction to the scalar problem.}
+Write $f(w)=\prod_{i=1}^{5}w_i$ and let $x_n,y_n$ be the standardised BMI and progression score. Both are standardised once on all $N=442$ rows with the population standard deviation, so $\operatorname{mean}(x^2)=\operatorname{mean}(y^2)=1$. Put $r=\operatorname{mean}(xy)=0.586450$. The full-data loss is then
+\begin{equation}
+\frac{1}{2N}\sum_{n=1}^{N}\bigl(f(w)\,x_n-y_n\bigr)^2
+=\tfrac12 f(w)^2-r\,f(w)+\tfrac12
+=\tfrac12\bigl(f(w)-r\bigr)^2+\tfrac12\bigl(1-r^2\bigr).
+\end{equation}
+Up to an additive constant this is the loss $\ell=\tfrac12(f-r)^2$ of the scalar factorisation problem of \citet{macdonald2025convergence}, with target $r$ in place of $y=1$. The solution manifold is $M=f^{-1}\{r\}$. Since $r>0$, we have $\nabla f\neq 0$ on $M$, so $M$ has codimension 1. This is the reason for keeping a single predictor. The same reduction shows that a dataset with the same correlation $r$ gives the same full-batch loss, up to an additive constant. This holds for full batch only. Minibatch losses depend on batch moments (Section~\ref{sec:setup}).
+
+\paragraph{Sharpness on $M$.}
+On $M$ we have $f=r$, so the Hessian of $\ell$ is $\nabla f\,\nabla f^{\top}$. Its largest eigenvalue is $\lambda=\|\nabla f\|^2$, as in Table~\ref{tab:notation}. For $w\in M$ with positive entries, $\partial_i f=r/w_i$, hence
+\begin{equation}
+\lambda(w)=\sum_{i=1}^{5}\Bigl(\frac{r}{w_i}\Bigr)^{2}
+\;\ge\;5\Bigl(\prod_{i=1}^{5}\frac{r}{w_i}\Bigr)^{2/5}
+=5\,(r^{4})^{2/5}=5\,r^{8/5},
+\end{equation}
+by the arithmetic--geometric mean inequality and $\prod w_i=r$. Equality holds if and only if all $w_i$ are equal, that is at $\theta^{\parallel}_{*}=r^{1/5}\mathbf{1}=w^{*}\mathbf{1}$. This is the general expression $\lambda^{*}=p\,r^{2-2/p}$ with $p=5$ (Section~3 and Proposition~B.2 of \citet{macdonald2025convergence}). Numerically,
+\begin{equation}
+\lambda^{*}=5\,r^{1.6}=2.128824,\qquad w^{*}=r^{1/5}=0.898765 .
+\end{equation}
+
+\paragraph{Step sizes and stability thresholds.}
+We specify $\eta\lambda^{*}$ and recover $\eta=(\eta\lambda^{*})/\lambda^{*}$ and $2/\eta=2\lambda^{*}/(\eta\lambda^{*})$.
+\begin{itemize}
+\item $\eta\lambda^{*}=1.975$ (subcritical): $\eta=0.927742$ and $2/\eta=2.15577$.
+\item $\eta\lambda^{*}=2.000$ (critical): $\eta=0.939486$ and $2/\eta=2.12882$, which equals $\lambda^{*}$.
+\item $\eta\lambda^{*}=2.025$ (supercritical): $\eta=0.951229$ and $2/\eta=2.10254$.
+\end{itemize}
+For the minibatch outlier checks, $r$ is recomputed after the extreme values are removed and the data are re-standardised. $\lambda^{*}=5r^{1.6}$ and $\eta=(\eta\lambda^{*})/\lambda^{*}$ are then recomputed, so $\eta\lambda^{*}$ is held fixed.
+
+\subsection{Supercritical constants $c$ and $\nu$}
+
+The leading-order supercritical predictions use two constants of \citet{macdonald2025convergence}, evaluated along the balanced line. With $\varepsilon=\eta\lambda^{*}-2=0.025$,
+\begin{equation}
+c=\Bigl(\frac{\eta}{2}D^{3}\ell\Bigr)^{2}-\frac{\eta}{6}D^{4}\ell=28.528,
+\qquad
+\nu=4\,r^{2-4/5}=4\,r^{6/5}=2.1083 .
+\end{equation}
+The predicted amplitude and per-step rate are
+\begin{equation}
+\Bigl(\frac{\varepsilon}{c}\Bigr)^{1/2}=\Bigl(\frac{0.025}{28.528}\Bigr)^{1/2}=0.0296028,
+\qquad
+1-\frac{\eta\nu\varepsilon}{2c}=0.9991213,
+\end{equation}
+where $\eta=0.951229$. The measured amplitude is half the distance between the last two iterates, $0.0299413$, with standard deviation over seeds below $10^{-15}$. It matches the exact period-two orbit of gradient descent on the balanced line, $0.0299413$ (error below $10^{-11}\%$). The amplitude error of 1.1\% is therefore the relative difference between $0.0299413$ and $0.0296028$.
+
+Rate errors are relative errors of the decay constant $\kappa=-\log(\text{rate})$, not of the rate itself:
+\begin{equation}
+\text{error}=\frac{|\kappa_{\text{fit}}-\kappa_{\text{pred}}|}{\kappa_{\text{pred}}} .
+\end{equation}
+This is why the rates $0.9991092$ (fitted) and $0.9991213$ (leading order), which differ only from the fifth decimal place onwards, give an error of 1.4\%. A relative error computed on the rate itself would be much smaller. Against the exact linearised rate, $0.9991092$, the error is $0.00051\%$.
+
+\subsection{Fit procedures and recording schedule}
+
+\paragraph{Recording schedule.}
+Iterates are recorded every 2 steps up to 20000. After that they are recorded every 100 steps in $1\times10^{5}$-step runs and every 2000 steps in $2\times10^{6}$-step runs. In addition, 1500 log-spaced steps are recorded.
+
+\paragraph{Fits.}
+All fits are ordinary least squares on log values.
+\begin{itemize}
+\item \emph{Critical.} The slope of $\log$ projected distance against $\log t$ on recorded steps in $[2\times10^{5},2\times10^{6}]$, compared with $-0.5$. The result is $-0.504\pm0.0024$ over 20 seeds, and 20 of 20 seeds are individually within 1.5\%.
+\item \emph{Subcritical.} The slope of $\log|\prod w-r|$ against $t$ on even recorded steps with $10^{-11}\le|\prod w-r|\le10^{-5}$. The fitted per-step rate is $\exp(\text{slope})$. It is compared with the linearised rate at the limit point, $\eta\lambda(\theta^{\infty})-1$, where $\lambda(\theta^{\infty})$ is the limit sharpness. This follows from linearising the normal form at $\theta^{\perp}=0$, $\theta^{\parallel}=\theta^{\infty}$. The multiplier is $1-\eta\lambda(\theta^{\infty})$, and its modulus is $\eta\lambda(\theta^{\infty})-1$ when $1<\eta\lambda(\theta^{\infty})<2$. This is not the $\beta$ of Theorem~5.1 of \citet{macdonald2025convergence}, which is defined through the sharpness at the crossing time $\tau$ and is not available from our runs. The comparison therefore checks the linearised normal form and not the rate bound of the theorem. With $\eta=0.927742$ and mean limit sharpness $2.15299$, the linearised rate is $0.927742\times2.15299-1\approx0.99742$, and the mean fitted rate is $0.99742$. The reported error, $0.00024\%$, is the mean over the 20 seeds of the per-seed relative error. All 20 seeds are within 1.5\%.
+\item \emph{Supercritical.} The slope of $\log$ projected distance against $t$ on even recorded steps with $10^{-10}\le\text{distance}\le10^{-4}$. The fitted rate is $\exp(\text{slope})$. It is compared with the leading-order rate $1-\eta\nu\varepsilon/(2c)$ and with the exact linearised rate.
+\end{itemize}
+
+\paragraph{Decisions fixed in advance and one exception.}
+The fit windows and the 1.5\% agreement criterion were fixed before any results were seen, with one exception. The critical window was moved to $[2\times10^{5},2\times10^{6}]$, and the run extended to $2\times10^{6}$ steps, after pilot runs. The pilot runs used the original script, and their numbers are not reported. On the earlier window $[2\times10^{4},2\times10^{5}]$ the re-implementation gives $-0.5094\pm0.0086$, a 1.9\% error. Both windows are reported, and the fitted exponent depends on the window. No other setting was changed after results were seen.
+
+\paragraph{Minibatch runs.}
+No rate or exponent is fitted for minibatch runs. The runs that neither stalled nor diverged number 19, 13 and 19 at batch size 128 for $\eta\lambda^{*}=1.975,2.000,2.025$, and 20, 20 and 20 at batch size 221. At $\eta\lambda^{*}=2.000$ the projected distance reaches machine precision (below $10^{-12}$) within the fit window in all 13 such runs at batch size 128 and all 20 at batch size 221. The minibatch distance curves in Figure~\ref{fig:distance} show the median projected distance over runs that neither stalled nor diverged, clipped at the float64 floor $10^{-15}$. Batch sizes 32 and 64 have no curve because every run there stalled or diverged. Among the minibatch runs that end elsewhere, the final $|\prod w-r|/r$ ranges from about 1.8\% to 54\%, with means between 12.6\% and 23.6\% depending on the setting. This is consistent with each batch having its own target, but we did not test that mechanism.
+
+\subsection{Projection by bisection}
+
+The projected distance needs the Euclidean projection $\theta^{\parallel}$ of $u=|w|$ onto $\{\prod\theta_i=r\}$. We follow the construction in Appendix~F of \citet{macdonald2025convergence}, with target $r$ in place of their $y=1$. Let $\alpha$ be the Lagrange multiplier. The KKT conditions of
+\begin{equation}
+\min_{\theta\ge 0}\ \tfrac12\|\theta-u\|^{2}\quad\text{subject to}\quad\prod_{i=1}^{5}\theta_i=r
+\end{equation}
+admit the quadratic solutions
+\begin{equation}
+\theta_i(\alpha)=\frac{u_i\pm\sqrt{u_i^{2}-4\alpha r}}{2}.
+\end{equation}
+Each $\theta_i(\alpha)$ is monotone in $\alpha$, decreasing with the $+$ sign and increasing with the $-$ sign. Hence $\phi(\alpha)=\prod_i\theta_i(\alpha)$ is monotone, provided the sign is the same for all $i$. Appendix~F fixes the sign as follows, with $p=5$. If $\prod_i u_i<r$, the $+$ sign is taken for all $i$. If $\prod_i u_i\ge r$, note that $2^{-p}\prod_i u_i$ is the smallest value that $\prod_i\theta_i(\alpha)$ can take when every $\theta_i(\alpha)$ uses the $+$ sign. There are then two cases:
+\begin{itemize}
+\item if $r\ge 2^{-p}\prod_i u_i$, take $+$ for all $i$;
+\item if $r<2^{-p}\prod_i u_i$, take $-$ for all $i$.
+\end{itemize}
+With the sign fixed, $\phi(\alpha)=r$ has a unique solution, which is found by bisection. The lower bracket is $-\min_i u_i^2/4$; the upper bracket starts at 1 and is doubled until $\phi(\alpha)\ge0$; we use 100 bisection iterations. The projected distance is then $\|\theta^{\parallel}-w^{*}\mathbf1\|$.
+
+This distance is Euclidean, not the Riemannian distance $d_M$ of the theory. For minibatch runs we project onto the full-data solution set $\{\prod w=r\}$. A projected distance below $10^{-12}$ means that the iterate lies on the balanced line, whose projection is $\theta^{\parallel}_{*}$. It does not mean that $\prod w=r$.
+
+\subsection{Sign handling}
+
+The loss, full-batch or minibatch, depends on $w$ only through $\prod w$. Flipping the signs of an even number of weights therefore leaves the loss unchanged and keeps $\prod w$ fixed. All initial weights $w_i=w^{*}\exp(0.2z_i)$ are positive, so negative weights arise only through the iteration. For runs that end with an even number of negative weights we take absolute values, $|w|$, before projecting and before computing the iterate distance $\||w|-w^{*}\mathbf1\|$.
+
+A run that ends with an odd number of negative weights has $\prod w<0$, so $|\prod w-r|/r>1$ and it cannot be near the solution set. Such runs are classified by the usual rules: stalled if $|\prod w|<10^{-3}$, diverged if non-finite or $|\prod w|>10^{3}$, and elsewhere otherwise. They are excluded from distances. In the main runs, no run that neither stalled nor diverged ended with an odd number of negative weights, so this exclusion removes nothing from any reported distance.
+
+\subsection{Full outlier check}\label{app:full-outlier-check}
+
+We removed the 5, 10 or 20 most extreme BMI values (largest $|z|$), re-standardised the remaining rows, recomputed $r$, $\lambda^{*}$ and $\eta$ so that $\eta\lambda^{*}$ is held fixed, and repeated all minibatch runs with the same 20 seeds. The full-batch runs were not repeated. There are 12 minibatch settings (four batch sizes and three values of $\eta\lambda^{*}$). The counts change in 5, 9 and 8 of them for 5, 10 and 20 removed values, 22 changes in total. The lists below give every changed setting as ``all rows $\to$ after removal''. Settings not listed have unchanged counts, which includes every setting at batch size 64. Counts are out of 20 runs, and categories not listed have count 0.
+
+\paragraph{5 removed (5 settings).}
+\begin{itemize}
+\item $B=32$, $\eta\lambda^{*}=1.975$: 4 diverged, 16 stalled $\to$ 1 diverged, 19 stalled.
+\item $B=32$, $\eta\lambda^{*}=2.025$: 2 diverged, 18 stalled $\to$ 20 stalled.
+\item $B=128$, $\eta\lambda^{*}=2.000$: 7 stalled, 1 near, 12 elsewhere $\to$ 15 stalled, 5 elsewhere.
+\item $B=221$, $\eta\lambda^{*}=1.975$: 3 near, 17 elsewhere $\to$ 1 near, 19 elsewhere.
+\item $B=221$, $\eta\lambda^{*}=2.000$: 20 elsewhere $\to$ 1 near, 19 elsewhere.
+\end{itemize}
+
+\paragraph{10 removed (9 settings).}
+\begin{itemize}
+\item $B=32$, $\eta\lambda^{*}=1.975$: 4 diverged, 16 stalled $\to$ 1 diverged, 19 stalled.
+\item $B=32$, $\eta\lambda^{*}=2.000$: 2 diverged, 18 stalled $\to$ 3 diverged, 17 stalled.
+\item $B=32$, $\eta\lambda^{*}=2.025$: 2 diverged, 18 stalled $\to$ 4 diverged, 16 stalled.
+\item $B=128$, $\eta\lambda^{*}=1.975$: 1 stalled, 1 near, 18 elsewhere $\to$ 3 stalled, 1 near, 16 elsewhere.
+\item $B=128$, $\eta\lambda^{*}=2.000$: 7 stalled, 1 near, 12 elsewhere $\to$ 20 stalled.
+\item $B=128$, $\eta\lambda^{*}=2.025$: 1 stalled, 1 near, 18 elsewhere $\to$ 8 stalled, 12 elsewhere.
+\item $B=221$, $\eta\lambda^{*}=1.975$: 3 near, 17 elsewhere $\to$ 1 near, 19 elsewhere.
+\item $B=221$, $\eta\lambda^{*}=2.000$: 20 elsewhere $\to$ 4 near, 16 elsewhere.
+\item $B=221$, $\eta\lambda^{*}=2.025$: 1 near, 19 elsewhere $\to$ 20 elsewhere.
+\end{itemize}
+
+\paragraph{20 removed (8 settings).}
+\begin{itemize}
+\item $B=32$, $\eta\lambda^{*}=1.975$: 4 diverged, 16 stalled $\to$ 5 diverged, 15 stalled.
+\item $B=32$, $\eta\lambda^{*}=2.000$: 2 diverged, 18 stalled $\to$ 5 diverged, 15 stalled.
+\item $B=32$, $\eta\lambda^{*}=2.025$: 2 diverged, 18 stalled $\to$ 5 diverged, 15 stalled.
+\item $B=128$, $\eta\lambda^{*}=1.975$: 1 stalled, 1 near, 18 elsewhere $\to$ 9 stalled, 11 elsewhere.
+\item $B=128$, $\eta\lambda^{*}=2.000$: 7 stalled, 1 near, 12 elsewhere $\to$ 20 stalled.
+\item $B=128$, $\eta\lambda^{*}=2.025$: 1 stalled, 1 near, 18 elsewhere $\to$ 15 stalled, 5 elsewhere.
+\item $B=221$, $\eta\lambda^{*}=1.975$: 3 near, 17 elsewhere $\to$ 1 near, 19 elsewhere.
+\item $B=221$, $\eta\lambda^{*}=2.000$: 20 elsewhere $\to$ 1 near, 19 elsewhere.
+\end{itemize}
+
+At batch size 32 the changes only move runs between stalled and diverged. At batch size 128, removal mostly increases the number of stalled runs, which for $\eta\lambda^{*}=2.000$ goes from 7 to 15, 20 and 20. At batch size 221 the number of runs near the solution set changes by a few runs in either direction. Since the changes occur in several directions, we read the individual counts as indicative only. We draw no conclusion about trends in $\eta\lambda^{*}$ from them.
+
+\subsection{Original script}\label{app:original}
+
+Our preliminary results were produced by the original script, \texttt{run.py}, which the release includes unchanged. It uses the same data, standardisation, model, initialisation, seeds and step sizes as the re-implementation, but differs in four respects.
+\begin{itemize}
+\item \emph{Run length.} Minibatch runs last $2\times10^{5}$ steps in every regime. Full-batch runs last $2\times10^{5}$ steps, and $2\times10^{6}$ in the critical regime.
+\item \emph{Outcome rules.} A run is diverged if an iterate is non-finite or $\max_i|w_i|>10^{3}$, stalled if $|\prod w|<0.1$ and $\max_i|w_i|<0.3$ at the end, and ``near the solution set'' otherwise. The 1.5\% criterion is not applied.
+\item \emph{Minibatch distance.} The iterate distance $\||w|-w^{*}\mathbf1\|$ is averaged over the final 10\% of recorded steps, and $\pm$ is the standard error over the counted runs.
+\item \emph{Full-batch fits.} The subcritical fit is the decay rate of the iterate distance towards its final value. The critical exponent is fitted to the iterate distance on the same window $[2\times10^{5},2\times10^{6}]$. The supercritical amplitude is compared with $\sqrt5\,w^{*}(\varepsilon/112)^{1/2}=0.0300256$, and the decay rate of the distance to the balanced line with $\varepsilon/28$.
+\end{itemize}
+With these definitions the script reports errors of 1.01\% (subcritical; 19 of 20 seeds within 1.5\%, the exception being seed 12, and 0.03\% without it), 0.83\% (critical), and 0.28\% and 0.21\% (supercritical amplitude and rate). These numbers measure different quantities from Table~\ref{tab:fullbatch} and are not used in our results. At the edge step sizes its minibatch counts are 3, 2, 2 diverged and 17, 18, 18 stalled at batch size 32, 20 stalled at batch size 64, 1, 2, 2 stalled and 19, 18, 18 near at batch size 128, and 20 near at batch size 221.
+
+\subsection{Epochs per step budget}
+
+All comparisons across batch sizes are per optimiser step, and every batch size uses the same number of steps in a given regime: $1\times10^{5}$ steps at $\eta\lambda^{*}=1.975$ and $2.025$, and $2\times10^{6}$ steps at $\eta\lambda^{*}=2.000$. We do not compare batch sizes per epoch. With the last partial batch dropped, an epoch consists of $\lfloor N/B\rfloor$ steps, so
+\begin{equation}
+\text{epochs}=\frac{\text{steps}}{\lfloor N/B\rfloor},\qquad \lfloor 442/B\rfloor=13,\ 6,\ 3,\ 2 .
+\end{equation}
+For $B=32,64,128,221$ this gives about 7692, 16667, 33333 and 50000 epochs at $1\times10^{5}$ steps, and about 153846, 333333, 666667 and 1000000 epochs at $2\times10^{6}$ steps. The number of rows dropped per epoch is $N \bmod B=26,58,58$ and $0$. Every epoch is reshuffled, so different rows are dropped in different epochs.
+
+\subsection{Compute resources and software}
+
+All experiments ran on a laptop CPU: AMD Ryzen 7 H 260 with Radeon 780M Graphics (16 logical cores), 31.3\,GB RAM, no GPU, Windows 11. The full sweep, including the outlier check, took 18.6 minutes of wall-clock time on 4 processes (1.2 CPU-hours); the below-edge control and the stall check took a further 2.3 and 4.4 minutes on one process. The software was Python 3.12.3, NumPy 2.5.4, scikit-learn 1.9.1, SciPy 1.18.1 and Matplotlib 3.11.2 (figures only), with all arithmetic in float64. The pilot runs that motivated the change of the critical fit window used the original code and are not included in these figures.
+
+\subsection{Data, licence and code availability}
+
+\paragraph{Data.}
+The data are those of \citet{efron2004least}, loaded with scikit-learn's \texttt{load\_diabetes(scaled=False)}. scikit-learn is distributed under the BSD 3-Clause licence. The licence of the original dataset is not stated in our sources, so we credit \citet{efron2004least} and state only the licence of scikit-learn. The data contain no names or identifiers. Only the BMI column and the progression score are used. No other predictors or datasets were run, so the results apply to one dataset and one predictor.
+
+\paragraph{Code and results.}
+Every number in this paper comes from our re-implementation: \texttt{experiments/eos.py} (simulator), \texttt{experiments/run\_all.py} (main sweep and outlier check), \texttt{experiments/control.py} (below-edge control), \texttt{experiments/stall\_check.py} (stall diagnostic), \texttt{experiments/analyse.py} (fits, outcome counts and intervals) and \texttt{experiments/figures.py}. The result files are \texttt{results/results.json}, which traces every reported number with recorded seeds, \texttt{results/sweep.json}, \texttt{results/control.json}, \texttt{results/stalls.json} and the per-run summaries \texttt{results/raw/*.json}. The raw trajectories (\texttt{results/raw/*.npz}, 161\,MB) are regenerated by the sweep and control scripts. These files will be released with a commit hash before submission, together with an unchanged copy of the original script.
+
+The original script \texttt{run.py}, which produced our preliminary results, and its result file are included unchanged in the release, in \texttt{original/}. Appendix~\ref{app:original} lists how the original script and the re-implementation differ.
+
+\subsection*{Acknowledgements}
+LLM assistance: the re-implementation code and manuscript were produced with LLM assistance; the authors specified and checked the protocol and all reported numbers. No LLM is part of the method.
+
+
+\newpage
+\section*{NeurIPS Paper Checklist}
+\begin{enumerate}
+\item {\bf Claims}
+\item[] Question: Do the main claims made in the abstract and introduction accurately reflect the paper's contributions and scope?
+\item[] Answer: [Yes]
+\item[] Justification: The abstract and Introduction describe an empirical test of the three regimes on one real-data target plus a minibatch comparison outside the theory. They state that it covers one dataset and one predictor, that all results come from a re-implementation, and that no new theorems are proved.
+\item {\bf Limitations}
+\item[] Question: Does the paper discuss the limitations of the work performed by the authors?
+\item[] Answer: [Yes]
+\item[] Justification: The 'Limitations, discussion and conclusion' section covers the single dataset and predictor, the local and asymptotic theorems, and the dependence of the critical exponent on the fit window. It also covers the sensitivity of minibatch counts to seeds and outliers, the partly explained stall mechanism, and the provenance of the results (a re-implementation, reconciled with the original script).
+\item {\bf Theory assumptions and proofs}
+\item[] Question: For each theoretical result, does the paper provide the full set of assumptions and a complete (and correct) proof?
+\item[] Answer: [NA]
+\item[] Justification: The paper proves no theorems (Introduction, Contributions). Results of MacDonald et al. are cited with their assumptions in the Background and method section.
+\item {\bf Experimental result reproducibility}
+\item[] Question: Does the paper fully disclose all the information needed to reproduce the main experimental results of the paper?
+\item[] Answer: [Yes]
+\item[] Justification: The Setup, Results and Appendix specify the model, data processing, seeds, step sizes, run lengths, recording schedule, fits, outcome rules and the projection, including its bisection bracket and iteration count. The scripts and result files that produce every reported number are listed in the Appendix and prepared for release.
+\item {\bf Open access to data and code}
+\item[] Question: Does the paper provide open access to the data and code, with sufficient instructions to faithfully reproduce the main experimental results?
+\item[] Answer: [No]
+\item[] Justification: The data are public (Efron et al. 2004, loaded with scikit-learn). The re-implementation scripts and result files that produce every reported number, and an unchanged copy of the original script, are prepared for release with a commit hash but are not yet public. The paper specifies the model, data processing, seeds, step sizes, run lengths, fits and outcome definitions needed to reproduce the results.
+\item {\bf Experimental setting/details}
+\item[] Question: Does the paper specify all the training and test details necessary to understand the results?
+\item[] Answer: [Yes]
+\item[] Justification: The Setup section and Appendix give the model, step sizes, initialisation, seeds, run lengths, batch sizes, fit procedures, outcome definitions and recording schedule. They also report the one post-hoc change (the critical fit window) together with the earlier window.
+\item {\bf Experiment statistical significance}
+\item[] Question: Does the paper report error bars suitably and correctly defined or other appropriate information about the statistical significance of the experiments?
+\item[] Answer: [Yes]
+\item[] Justification: Each setting uses 20 seeds, and ± is defined as the sample standard deviation over the counted runs (Setup, Results). Outcome counts carry 95\% Wilson intervals, and the minibatch window error is reported with its spread across seeds.
+\item {\bf Experiments compute resources}
+\item[] Question: For each experiment, does the paper provide sufficient information on the computer resources needed to reproduce the experiments?
+\item[] Answer: [Yes]
+\item[] Justification: Appendix 'Compute resources and software': an AMD Ryzen 7 laptop CPU with 16 logical cores, 31.3 GB RAM and no GPU. The full sweep took 18.6 minutes of wall-clock time on 4 processes (1.2 CPU-hours), and the below-edge control and the stall check a further 2.3 and 4.4 minutes.
+\item {\bf Code of ethics}
+\item[] Question: Does the research conducted in the paper conform, in every respect, with the NeurIPS Code of Ethics?
+\item[] Answer: [Yes]
+\item[] Justification: The work uses a public dataset without names or identifiers and involves no new data collection or human subjects (Appendix, data section).
+\item {\bf Broader impacts}
+\item[] Question: Does the paper discuss both potential positive societal impacts and negative societal impacts of the work performed?
+\item[] Answer: [NA]
+\item[] Justification: The paper is a small empirical study of a toy model on public data. We claim no direct application and identify no direct societal impact, so the paper discusses neither positive nor negative impacts.
+\item {\bf Safeguards}
+\item[] Question: Does the paper describe safeguards that have been put in place for responsible release of data or models that have a high risk for misuse?
+\item[] Answer: [NA]
+\item[] Justification: No models or data with misuse risk are released.
+\item {\bf Licenses for existing assets}
+\item[] Question: Are the creators or original owners of assets used in the paper properly credited and are the license and terms of use explicitly mentioned and properly respected?
+\item[] Answer: [No]
+\item[] Justification: The dataset is credited to Efron et al. (2004), and scikit-learn is stated as BSD 3-Clause. The appendix says the licence of the original dataset is not stated and the paper does not give one. Licences for the other software, such as NumPy and SciPy, are not stated either.
+\item {\bf New assets}
+\item[] Question: Are new assets introduced in the paper well documented and is the documentation provided alongside the assets?
+\item[] Answer: [Yes]
+\item[] Justification: The paper releases no new datasets or models. The new assets are the re-implementation code and result files; their release package documents the commands, run times, licence, and the script and result field behind each reported number.
+\item {\bf Crowdsourcing and research with human subjects}
+\item[] Question: For crowdsourcing experiments and research with human subjects, does the paper include the full text of instructions given to participants and screenshots, if applicable, as well as details about compensation?
+\item[] Answer: [NA]
+\item[] Justification: No crowdsourcing or new human data collection. Only the existing public diabetes dataset is used.
+\item {\bf Institutional review board (IRB) approvals or equivalent for research with human subjects}
+\item[] Question: Does the paper describe potential risks incurred by study participants, whether such risks were disclosed to the subjects, and whether IRB approvals were obtained?
+\item[] Answer: [NA]
+\item[] Justification: No new human-subject research was conducted. The existing data contain no names or identifiers.
+\item {\bf Declaration of LLM usage}
+\item[] Question: Does the paper describe the usage of LLMs if it is an important, original, or non-standard component of the core methods in this research?
+\item[] Answer: [Yes]
+\item[] Justification: The re-implementation code (simulation, analysis and figure scripts) was written with an LLM-based coding assistant following the authors' specification of the model, data processing, seeds, step sizes, run lengths, outcome definitions and fits; the authors specified and checked the setup. The manuscript was drafted with an LLM-based writing pipeline constrained to the recorded facts. No LLM is part of the method being studied.
+\end{enumerate}
+\end{document}

@@ -1,0 +1,8 @@
+{
+ "subcritical/B64": "no run neither stalled nor diverged; no curve",
+ "subcritical/B32": "no run neither stalled nor diverged; no curve",
+ "critical/B64": "no run neither stalled nor diverged; no curve",
+ "critical/B32": "no run neither stalled nor diverged; no curve",
+ "supercritical/B64": "no run neither stalled nor diverged; no curve",
+ "supercritical/B32": "no run neither stalled nor diverged; no curve"
+}
